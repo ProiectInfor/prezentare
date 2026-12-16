@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Șeful și Muncitorul: profesorul tău digital pentru subprograme C++</title>
+<meta name="claude:search" content="Joc educațional în română despre subprograme (funcții) în C++, clasa a XII-a. Are lecție interactivă cu animații, test cu răspunsuri libere, corectare blândă a greșelilor și raport final cu plan de recapitulare.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#F2F5F9;--card:#fff;--ink:#14213D;--mute:#5B6678;--line:#D5DCE6;--main:#2B8A3E;--sub:#1C7ED6;--ret:#E8590C;--code:#EAF0F7;--ok:#2B8A3E;--bad:#C92A2A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1724;--card:#17212F;--ink:#E7ECF4;--mute:#9AA7BA;--line:#2A3649;--main:#51CF66;--sub:#4DA3FF;--ret:#FF922B;--code:#101A28;--ok:#51CF66;--bad:#FF6B6B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1724;--card:#17212F;--ink:#E7ECF4;--mute:#9AA7BA;--line:#2A3649;--main:#51CF66;--sub:#4DA3FF;--ret:#FF922B;--code:#101A28;--ok:#51CF66;--bad:#FF6B6B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:800;margin:28px 0 10px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:800;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.lead{font-size:19px;color:var(--mute)}
+section{margin-top:56px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.mono,code,.code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.9em}
+.code{background:var(--code);border-radius:10px;padding:12px 0;font-size:14.5px;line-height:1.7;overflow-x:auto}
+.ln{display:block;padding:0 14px;white-space:pre;border-left:4px solid transparent;min-height:1.7em}
+.ln.on{border-left-color:var(--c,var(--main));background:color-mix(in srgb,var(--c,var(--main)) 18%,transparent)}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;min-height:42px}
+button:hover{border-color:var(--sub)}
+button.pri{background:var(--sub);border-color:var(--sub);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){button.pri{color:#06121f}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ret);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tag{display:inline-block;font-weight:600;font-size:14px;padding:2px 10px;border-radius:99px;color:#fff;background:var(--c)}
+@media (prefers-color-scheme:dark){.tag{color:#06121f}}
+.box{border:1.5px solid var(--c,var(--line));border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:15px}
+.box b{color:var(--c)}
+.note{border-left:4px solid var(--ret);padding:6px 12px;background:color-mix(in srgb,var(--ret) 12%,transparent);border-radius:0 8px 8px 0;margin:12px 0 0;min-height:3.4em}
+input[type=number]{width:70px;font:inherit;padding:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.bar{height:14px;border-radius:7px;background:var(--c);transition:width .3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th.a{background:var(--ret);color:#fff}th.b{background:var(--sub);color:#fff}
+.chip{display:inline-block;margin:4px 6px 4px 0}
+.hot{cursor:pointer;border-bottom:3px solid var(--c);padding-bottom:1px}
+.hot.sel,.hot:hover{background:color-mix(in srgb,var(--c) 25%,transparent)}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.pb{display:flex;gap:4px;margin-bottom:14px}.pb i{flex:1;height:6px;border-radius:3px;background:var(--line)}.pb i.d{background:var(--ok)}.pb i.w{background:var(--bad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mini{font-size:15px;color:var(--mute)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}.steps button{flex:1;min-width:120px;font-weight:600}.steps button.cur{background:var(--sub);border-color:var(--sub);color:#fff}
+.pb i.p{background:var(--ret)}.pb i.c{background:var(--sub)}
+.ti{width:100%;font:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.opt.sel{border-color:var(--sub);background:color-mix(in srgb,var(--sub) 14%,transparent)}
+.badge{display:inline-block;font-weight:800;font-size:19px;padding:4px 14px;border-radius:99px;color:#fff;background:var(--c);margin-bottom:10px}
+.fb-ok{--c:var(--ok)}.fb-part{--c:var(--ret)}.fb-bad{--c:var(--sub)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stat div{text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:10px}.stat b{display:block;font-size:26px}
+@media (prefers-color-scheme:dark){.steps button.cur,.badge{color:#06121f}}
+:root[data-theme="dark"] .steps button.cur,:root[data-theme="dark"] .badge{color:#06121f}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="tag" style="--c:var(--sub)">Informatică · clasa a XII-a</span><button id="th" aria-label="Schimbă tema">Temă luminoasă / întunecată</button></div>
+<nav class="steps" id="nav" aria-label="Etapele jocului"><button data-v="learn">1 · Învață</button><button data-v="test">2 · Testează-te</button><button data-v="check">3 · Verifică</button><button data-v="res">4 · Rezultate</button></nav>
+<div class="mini" id="lp" style="margin-bottom:6px"></div>
+<div id="vLearn">
+<h1>Șeful și Muncitorul: profesorul tău digital pentru subprograme C++</h1>
+<p class="lead">În C++ un subprogram se numește <b>funcție</b>. Aici vezi pe rând ce este, cum se apelează și cum se deosebesc funcțiile cu rezultat de cele fără. Încearcă fiecare animație, apoi rezolvă testul de la final.</p>
+
+<section id="s1">
+<h2>1. De ce avem nevoie de subprograme</h2>
+<p class="note" style="min-height:0"><b>Imaginează-ți o bucătărie.</b> Rețeta de clătite e scrisă o singură dată, dar o folosești de câte ori vrei clătite. Un <b>subprogram</b> este exact o astfel de „rețetă” cu nume, pentru o sarcină din program.</p>
+<p>O problemă complexă se rezolvă mai ușor dacă o împărțim în subprobleme. Pentru fiecare subproblemă scriem o secvență de instrucțiuni, numită <b>subprogram</b>. Problema întreagă se rezolvă în <b>programul principal</b>, care apelează subprogramele.</p>
+<div class="card">
+<p><b>Calculul „suma a două numere” apare în program de câte ori ai nevoie.</b> Mută cursorul și compară numărul de linii scrise.</p>
+<label>Numărul de apeluri: <input id="n" type="range" min="1" max="8" value="3"> <b id="nv">3</b></label>
+<div class="grid2" style="margin-top:14px">
+<div><div class="mini">Fără subprogram (copiem codul)</div><div class="bar" id="b1" style="--c:var(--ret)"></div><b id="l1"></b></div>
+<div><div class="mini">Cu subprogram (scriem o dată, apelăm de n ori)</div><div class="bar" id="b2" style="--c:var(--main)"></div><b id="l2"></b></div>
+</div>
+<p class="mini" style="margin-top:10px">Ideea se numește <b>reutilizare</b> (DRY: „nu te repeta”). În plus, codul devine mai ușor de citit și de corectat: dacă greșești într-un loc, repari într-un singur loc.</p>
+</div>
+</section>
+
+<section id="s2">
+<h2>2. Șeful și muncitorul: ce se întâmplă la un apel</h2>
+<p class="note" style="min-height:0"><b>La restaurant,</b> bucătarul-șef primește comanda și strigă „un cartof prăjit!”. Un ajutor îl face, iar șeful își continuă munca de unde rămăsese. Șeful este <code>main</code>, iar ajutorul este subprogramul. <b>Apel</b> înseamnă „chemarea” ajutorului.</p>
+<p><code>main</code> este <b>șeful</b>: de acolo pornește orice program C++ și el dă comenzile. Subprogramul este <b>muncitorul</b>: face o sarcină precisă și așteaptă să fie chemat. Când main ajunge la un apel, își întrerupe activitatea și predă controlul. După ce subprogramul termină, controlul revine la <b>linia imediat următoare apelului</b>.</p>
+<div class="card">
+<div class="ctl" style="margin:0 0 12px">Alege valorile: x = <input id="sx" type="number" value="5"> y = <input id="sy" type="number" value="10"></div>
+<div class="row">
+<div><div class="code" id="c2"></div></div>
+<div>
+<div class="box" style="--c:var(--main)"><b>main</b> (șeful)<div class="mono" id="vm">—</div></div>
+<div class="box" style="--c:var(--sub)"><b>Suma</b> (muncitorul)<div class="mono" id="vs">—</div></div>
+<div class="box"><b>Ecran:</b> <span class="mono" id="o2">—</span></div>
+</div></div>
+<div class="note" id="n2"></div>
+<div class="ctl"><button class="pri" id="nx">Pasul următor</button><button id="pv">Înapoi</button><button id="rs">De la început</button><span class="mini" id="st"></span></div>
+</div>
+</section>
+
+<section id="s3">
+<h2>3. Două etape: definiția și apelul</h2>
+<p><b>Definiția</b> creează logica și îi dă un nume, dar nu o execută. <b>Apelul</b> îi spune subprogramului să lucreze. O funcție definită nu face nimic până nu este apelată. Verifică singur:</p>
+<div class="card">
+<div class="code" id="c3"></div>
+<div class="ctl">Câte apeluri pune main? <button data-k="0">0</button><button data-k="1">1</button><button data-k="3">3</button></div>
+<div class="note" id="n3"></div>
+<div class="box" style="margin-top:12px"><b>Ecran:</b><div class="mono" id="o3" style="white-space:pre">—</div></div>
+</div>
+<p class="mini" style="margin-top:10px">Subprogramele se definesc în partea declarativă (înainte de main sau declarate înainte de el), iar apelurile apar în partea executabilă. Un subprogram se poate apela chiar pe el însuși: atunci apelul este <b>recursiv</b>.</p>
+</section>
+
+<section id="s4">
+<h2>4. Funcții cu tip și funcții fără tip (void)</h2>
+<p class="note" style="min-height:0"><b>Automatul de băuturi:</b> dai bani și primești o doză înapoi (funcție <b>cu tip</b>). <b>Soneria:</b> o apeși și sună, dar nu primești nimic în mână (funcție <b>void</b>; <i>void</i> înseamnă „gol, nimic”).</p>
+<p>Toate subprogramele din C++ se numesc funcții, dar sunt de două feluri.</p>
+<div class="card" style="overflow-x:auto"><table>
+<tr><th class="a">Cu tip (int, float, bool…)</th><th class="b">Fără tip (void)</th></tr>
+<tr><td>Calculează o valoare și o trimite înapoi cu <code>return</code>.</td><td>Doar execută o acțiune (de exemplu o afișare); nu returnează nimic.</td></tr>
+<tr><td>Se apelează <b>într-o expresie</b>: <code>int s = Suma(2,3);</code> Extinde noțiunea de <b>expresie</b>.</td><td>Se apelează <b>ca instrucțiune</b>: <code>AfiseazaMesaj();</code> Extinde noțiunea de <b>instrucțiune</b>.</td></tr>
+<tr><td>Exemple: <code>sin</code>, <code>cos</code>, <code>abs</code>, <code>fabs</code></td><td>Exemple: funcții scrise de tine, ca <code>AfiseazaMesaj</code> sau <code>Salut</code></td></tr></table></div>
+<p style="margin-top:16px"><b>Jocul de sortare.</b> Pentru fiecare apel, alege ce fel de funcție este.</p>
+<div class="card"><div id="q4"></div><div class="mini" id="sc4" style="margin-top:8px"></div>
+<p class="mini">Funcțiile de citire și scriere (<code>cin</code>, <code>cout</code>, <code>scanf</code>, <code>printf</code>) se folosesc ca instrucțiuni. Manualul le numește „fără tip”, dar în joc folosim doar funcții la care nu există nicio îndoială.</p></div>
+</section>
+
+<section id="s5">
+<h2>5. Anatomia unei funcții</h2>
+<p>Apasă pe părțile colorate ale codului ca să vezi ce rol are fiecare.</p>
+<div class="card">
+<div class="ctl" style="margin:0 0 10px"><button class="pri" data-t="0">Funcție cu return</button><button data-t="1">Funcție void</button></div>
+<div class="code" id="c5" style="padding:12px 14px;white-space:pre"></div>
+<div class="note" id="n5">Apasă pe o parte colorată.</div>
+</div>
+</section>
+
+<section id="s6">
+<h2>6. Parametri: ce primește funcția</h2>
+<p class="note" style="min-height:0"><b>Blenderul:</b> pui fructe (parametrii), apeși butonul și iese un suc (valoarea returnată). Dacă schimbi fructele, se schimbă sucul.</p>
+<p>Datele cu care lucrează o funcție se numesc <b>parametri</b>. Cei din definiție (<code>a</code>, <code>b</code>) sunt parametri <b>formali</b>. Valorile din apel (de exemplu <code>7</code> și <code>4</code>) sunt parametri <b>actuali</b> și ajung, în ordine, în cei formali.</p>
+<div class="card">
+<div class="ctl" style="margin:0 0 12px"><span id="fsel"></span> a = <input id="pa" type="number" value="7"> b = <input id="pbb" type="number" value="4"></div>
+<div class="code" id="c6"></div>
+<div class="note" id="n6"></div>
+</div>
+</section>
+
+<section id="s7">
+<h2>7. Biblioteci și funcții predefinite</h2>
+<p>C++ vine cu funcții gata făcute, grupate în biblioteci. O bibliotecă devine cunoscută programului prin directiva <code>#include &lt;Nume librărie&gt;</code>. Pentru citire și scriere folosim <code>&lt;iostream&gt;</code>, iar pentru funcțiile matematice <code>&lt;math.h&gt;</code>. Funcțiile definite de tine se apelează exact la fel ca cele predefinite.</p>
+<div class="card"><p><b>Ce bibliotecă trebuie inclusă?</b></p><div id="q7"></div><div class="mini" id="sc7" style="margin-top:8px"></div></div>
+</section>
+
+<section id="s8">
+<h2>8. Recursivitate: funcția care se cheamă pe ea însăși</h2>
+<p class="note" style="min-height:0"><b>Păpușile rusești:</b> deschizi una și găsești alta mai mică, până la ultima. Recursivitatea e la fel: problema se micșorează până ajunge la un caz foarte simplu.</p>
+<p>Un subprogram poate fi apelat chiar de el însuși. Atunci apelul este <b>recursiv</b>. Fiecare apel așteaptă rezultatul celui următor, apoi răspunsurile se întorc pe rând. Urmărește factorialul:</p>
+<div class="card">
+<div class="ctl" style="margin:0 0 12px">Calculăm Fact(<input id="rn" type="number" min="1" max="6" value="4">) (între 1 și 6)</div>
+<div class="row"><div class="code" id="c8"></div><div><div class="mini">Apelurile care așteaptă (cel mai de sus lucrează acum)</div><div id="stk"></div></div></div>
+<div class="note" id="n8"></div>
+<div class="ctl"><button class="pri" id="rx">Pasul următor</button><button id="rp">Înapoi</button><button id="rr">De la început</button><span class="mini" id="rs8"></span></div>
+</div>
+</section>
+
+<section id="s9">
+<h2>9. De reținut</h2>
+<div class="grid2">
+<div class="card"><b>Biblioteci.</b> Funcțiile predefinite sunt grupate în biblioteci și devin cunoscute prin <code>#include</code>. Pentru citire și scriere: <code>#include &lt;iostream&gt;</code>. Pentru funcții matematice: <code>#include &lt;math.h&gt;</code>.</div>
+<div class="card"><b>Unde se apelează.</b> Funcția cu tip apare în orice expresie, iar funcția void în orice loc unde poate apărea o instrucțiune.</div>
+<div class="card"><b>Mini-dicționar.</b> <b>Subprogram</b> = bucată de cod cu nume. <b>Apel</b> = comanda „execută-te!”. <b>Parametru</b> = dată primită de funcție. <b>return</b> = trimite rezultatul înapoi. <b>void</b> = „nimic”, fără rezultat. <b>Recursiv</b> = se apelează pe sine.</div>
+<div class="card"><b>Parametri.</b> Datele pe care subprogramul le primește la apel sunt parametri. În <code>Suma(5, 10)</code>, valorile 5 și 10 ajung în <code>a</code> și <code>b</code>.</div>
+<div class="card"><b>Regula de aur.</b> Definiția singură nu face nimic. Subprogramul lucrează doar când este apelat din programul principal sau din alt subprogram.</div>
+</div>
+</section>
+
+<section id="s10"><h2>Gata cu lecția?</h2><p>Testul începe după ce ai parcurs explicațiile. În timpul testului lecția se ascunde, așa că recapitulează acum ce nu ești sigur.</p><button class="pri" id="go">Am parcurs lecția. Începe testul</button><p class="mini" id="gw"></p></section>
+</div>
+<div id="vTest" hidden></div><div id="vCheck" hidden></div><div id="vRes" hidden></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const root=document.documentElement;
+$('#th').onclick=()=>{const d=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0F1724';root.setAttribute('data-theme',d?'light':'dark')};
+const code=(el,lines)=>{el.innerHTML=lines.map(l=>'<span class="ln">'+(esc(l)||' ')+'</span>').join('')};
+
+// 1. DRY
+const n=$('#n');function dry(){const v=+n.value;$('#nv').textContent=v;$('#b1').style.width=(v*3/27*100)+'%';$('#b2').style.width=((3+v)/11*100)+'%';$('#l1').textContent=v*3+' linii';$('#l2').textContent=(3+v)+' linii'}n.oninput=dry;dry();
+
+// 2. Stepper
+const L2=(x,y)=>['#include <iostream>','using namespace std;','','int Suma(int a, int b) {','  int s = a + b;','  return s;','}','','int main() {','  int x = '+x+', y = '+y+';','  int total = Suma(x, y);','  cout << total;','  return 0;','}'];
+function steps(x,y){const s=x+y,m=(t)=>'x = '+x+', y = '+y+(t===undefined?'':', total = '+t);return[
+{l:8,w:0,vm:'—',vs:'—',o:'—',t:'Programul pornește mereu din main. Șeful preia controlul.'},
+{l:9,w:0,vm:m(),vs:'—',o:'—',t:'main își rulează instrucțiunile pe rând: își pregătește variabilele x și y.'},
+{l:10,w:0,vm:m(),vs:'—',o:'—',t:'main ajunge la numele subprogramului: Suma(x, y). Își întrerupe activitatea și predă controlul.'},
+{l:3,w:1,vm:m(),vs:'a = '+x+', b = '+y,o:'—',t:'Controlul a trecut în Suma. Valorile din apel (x și y) ajung în parametrii a și b.'},
+{l:4,w:1,vm:m(),vs:'a = '+x+', b = '+y+', s = '+s,o:'—',t:'Muncitorul își execută propriile instrucțiuni: calculează s.'},
+{l:5,w:1,vm:m(),vs:'a = '+x+', b = '+y+', s = '+s,o:'—',t:'return: valoarea '+s+' este trimisă înapoi, în locul din care a fost chemat subprogramul.'},
+{l:10,w:0,vm:m(s),vs:'terminat',o:'—',t:'Controlul revine în main. Apelul Suma(x, y) a devenit valoarea '+s+', iar total o primește.'},
+{l:11,w:0,vm:m(s),vs:'terminat',o:String(s),t:'Linia următoare din main: se afișează total.'},
+{l:12,w:0,vm:m(s),vs:'terminat',o:String(s),t:'Sfârșitul programului. Observi ordinea: main → Suma → înapoi în main.'}]}
+let k=0;function r2(){const x=+$('#sx').value||0,y=+$('#sy').value||0,S=steps(x,y),p=S[k];code($('#c2'),L2(x,y));
+const el=$('#c2').children[p.l];el.classList.add('on');el.style.setProperty('--c',p.w?'var(--sub)':'var(--main)');
+$('#vm').textContent=p.vm;$('#vs').textContent=p.vs;$('#o2').textContent=p.o;$('#n2').textContent=p.t;$('#st').textContent='Pasul '+(k+1)+' din '+S.length;$('#pv').disabled=!k;$('#nx').disabled=k===S.length-1}
+$('#nx').onclick=()=>{k++;r2()};$('#pv').onclick=()=>{k--;r2()};$('#rs').onclick=()=>{k=0;r2()};$('#sx').oninput=$('#sy').oninput=()=>{k=0;r2()};r2();
+
+// 3. Definition vs call
+let calls=1;function r3(){const body=['void AfiseazaMesaj() {','  cout << "Învățăm subprograme!" << endl;','}','','int main() {'];for(let i=0;i<calls;i++)body.push('  AfiseazaMesaj();');body.push('  return 0;','}');code($('#c3'),body);
+$('#c3').children[0].classList.add('on');$('#c3').children[0].style.setProperty('--c','var(--sub)');
+[...$('#c3').children].forEach((c,i)=>{if(c.textContent.includes('AfiseazaMesaj();')){c.classList.add('on');c.style.setProperty('--c','var(--ret)')}});
+$('#o3').textContent=calls?Array(calls).fill('Învățăm subprograme!').join('\n'):'(nimic: programul nu afișează nimic)';
+$('#n3').textContent=calls===0?'Funcția este definită, dar nu e apelată nicăieri, deci nu se execută niciodată.':calls===1?'Un apel (portocaliu) pune funcția la treabă o dată.':'Aceeași definiție (albastru), apelată de '+calls+' ori. Nu am rescris nimic: asta e reutilizarea.'}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{calls=+b.dataset.k;r3()});r3();
+
+// 4. Sorting game
+const I=[['sin(x)','t','y = sin(1.5);'],['AfiseazaMesaj()','v','AfiseazaMesaj();'],['abs(x)','t','m = abs(-7);'],['Salut()','v','Salut();'],['sqrt(x)','t','r = sqrt(16);'],['cos(x)','t','c = cos(0);'],['fabs(x)','t','d = fabs(-2.5);']];
+let ans={};function r4(){$('#q4').innerHTML=I.map((it,i)=>{const a=ans[i];return '<div style="margin-bottom:8px"><code class="chip">'+esc(it[0])+'</code> <button data-i="'+i+'" data-v="t"'+(a?' disabled':'')+'>cu tip</button> <button data-i="'+i+'" data-v="v"'+(a?' disabled':'')+'>fără tip (void)</button> '+(a?'<span style="color:var(--'+(a===it[1]?'ok':'bad')+')"><b>'+(a===it[1]?'Corect.':'Nu chiar.')+'</b></span> <span class="mini">'+(it[1]==='t'?'Se folosește într-o expresie, de exemplu':'Se folosește ca instrucțiune, de exemplu')+' <code>'+esc(it[2])+'</code></span>':'')+'</div>'}).join('');
+const d=Object.keys(ans).length,c=Object.keys(ans).filter(i=>ans[i]===I[i][1]).length;$('#sc4').textContent=d?'Scor: '+c+' din '+d+(d===I.length?' (terminat)':''):'';
+document.querySelectorAll('#q4 button').forEach(b=>b.onclick=()=>{ans[b.dataset.i]=b.dataset.v;r4()})}r4();
+
+// 5. Anatomy
+const A=[[[['int','Tipul returnat: aici, număr întreg. O funcție cu tip trebuie să dea înapoi o valoare de acest tip.','--ret'],[' '],['CalculeazaSuma','Numele funcției. Prin el o apelăm.','--main'],['(int a, int b)','Parametrii: datele primite în momentul apelului. Fiecare are tip și nume.','--sub'],[' {']],[['  '],['return a + b;','return trimite valoarea calculată înapoi, în locul din care a fost apelată, și încheie funcția.','--ret']],[['}']],[['']],[['int total = CalculeazaSuma(5, 10);','Apelul stă într-o expresie. Valorile 5 și 10 intră în a și b, iar total devine 15.','--main']]],
+[[['void','„void” înseamnă „nimic”: funcția nu dă înapoi nicio valoare.','--sub'],[' '],['AfiseazaMesaj','Numele funcției.','--main'],['()','Parantezele goale arată că nu primește date.','--ret'],[' {']],[['  '],['cout << "Asta este o funcție void!";','Execută o acțiune (afișare), dar se termină fără să trimită un rezultat în main.','--sub']],[['}']],[['']],[['AfiseazaMesaj();','Apelul e o instrucțiune de sine stătătoare. Nu îl poți pune într-o variabilă.','--main']]]];
+function r5(t){$('#c5').innerHTML=A[t].map(l=>l.map(p=>p[1]?'<span class="hot" tabindex="0" role="button" style="--c:var('+p[2]+')" data-m="'+esc(p[1])+'">'+esc(p[0])+'</span>':esc(p[0])).join('')).join('\n');
+document.querySelectorAll('.hot').forEach(h=>{const f=()=>{document.querySelectorAll('.hot').forEach(x=>x.classList.remove('sel'));h.classList.add('sel');$('#n5').textContent=h.dataset.m};h.onclick=f;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('pri',+b.dataset.t===t));$('#n5').textContent='Apasă pe o parte colorată.'}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>r5(+b.dataset.t));r5(0);
+
+// 6. Parameters
+const FN={Suma:['a + b',(a,b)=>a+b],Produs:['a * b',(a,b)=>a*b],Maxim:['a > b ? a : b',(a,b)=>a>b?a:b]};let fs='Suma';
+function r6(){const a=+$('#pa').value||0,b=+$('#pbb').value||0,f=FN[fs],r=f[1](a,b);
+code($('#c6'),['int '+fs+'(int a, int b) {','  return '+f[0]+';','}','','int main() {','  int r = '+fs+'('+a+', '+b+');','}']);
+[0,1,5].forEach(i=>{const e=$('#c6').children[i];e.classList.add('on');e.style.setProperty('--c',i===5?'var(--main)':'var(--sub)')});
+$('#n6').textContent='La apel, a primește '+a+' și b primește '+b+'. Funcția calculează și return trimite '+r+' înapoi, deci r devine '+r+'.';
+$('#fsel').innerHTML=Object.keys(FN).map(k=>'<button data-f="'+k+'"'+(k===fs?' class="pri"':'')+'>'+k+'</button>').join(' ');
+document.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{fs=x.dataset.f;r6()})}
+$('#pa').oninput=$('#pbb').oninput=r6;r6();
+
+// 7. Libraries
+const B=[['cout << x;','<iostream>'],['cin >> x;','<iostream>'],['sin(x)','<math.h>'],['sqrt(x)','<math.h>'],['fabs(x)','<math.h>'],['exp(x)','<math.h>']];let b7={};
+function r7(){$('#q7').innerHTML=B.map((it,i)=>{const a=b7[i];return '<div style="margin-bottom:8px"><code class="chip">'+esc(it[0])+'</code> '+['<iostream>','<math.h>'].map(o=>'<button data-i="'+i+'" data-v="'+esc(o)+'"'+(a?' disabled':'')+'>#include '+esc(o)+'</button>').join(' ')+(a?' <b style="color:var(--'+(a===it[1]?'ok':'bad')+')">'+(a===it[1]?'Corect.':'Nu, aici trebuie '+esc(it[1])+'.')+'</b>':'')+'</div>'}).join('');
+const d=Object.keys(b7).length,c=Object.keys(b7).filter(i=>b7[i]===B[i][1]).length;$('#sc7').textContent=d?'Scor: '+c+' din '+d+(d===B.length?' (terminat)':''):'';
+document.querySelectorAll('#q7 button').forEach(x=>x.onclick=()=>{b7[x.dataset.i]=x.dataset.v;r7()})}r7();
+
+// 8. Recursion
+const FC=['int Fact(int n) {','  if (n <= 1) return 1;','  return n * Fact(n - 1);','}'];let rt=0;const ft=k=>k<=1?1:k*ft(k-1);
+function r8(){const n=Math.min(6,Math.max(1,Math.round(+$('#rn').value)||1)),T=2*n;rt=Math.min(rt,T-1);code($('#c8'),FC);let fr=[],msg,hl,done=null;
+if(rt<n){const i=n-rt;for(let q=n;q>=i;q--)fr.push(q);if(i<=1){msg='Fact(1): n <= 1, deci nu se mai apelează nimic. Returnează 1.';hl=1}else{msg='Fact('+i+') nu poate termina până nu află Fact('+(i-1)+'), așa că îl apelează și așteaptă.';hl=2}}
+else{const j=rt-n+1;for(let q=n;q>j;q--)fr.push(q);done=j;msg=j===1?'Fact(1) a returnat 1. Răspunsul pornește înapoi spre apelant.':'Fact('+j+') primește Fact('+(j-1)+') = '+ft(j-1)+' și returnează '+j+' * '+ft(j-1)+' = '+ft(j)+'.';hl=j===1?1:2}
+const e=$('#c8').children[hl];e.classList.add('on');e.style.setProperty('--c','var(--ret)');
+$('#stk').innerHTML=(done?'<div class="box" style="--c:var(--main)"><b>Fact('+done+')</b> a returnat <span class="mono">'+ft(done)+'</span></div>':'')+fr.slice().reverse().map((q,x)=>'<div class="box" style="--c:var(--sub)"><b>Fact('+q+')</b> <span class="mono">n = '+q+'</span>'+(x===0&&!done?' (lucrează acum)':' (așteaptă)')+'</div>').join('');
+$('#n8').textContent=msg+(rt===T-1?' Rezultatul final: Fact('+n+') = '+ft(n)+'.':'');$('#rs8').textContent='Pasul '+(rt+1)+' din '+T;$('#rp').disabled=!rt;$('#rx').disabled=rt===T-1}
+$('#rx').onclick=()=>{rt++;r8()};$('#rp').onclick=()=>{rt--;r8()};$('#rr').onclick=()=>{rt=0;r8()};$('#rn').oninput=()=>{rt=0;r8()};r8();
+
+// ===== Joc: Învață -> Testează-te -> Verifică -> Rezultate =====
+const NORM=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9<>.#+*= ]/g,' ').replace(/\s+/g,' ').trim();
+const T={s1:'1. De ce subprograme',s2:'2. Șeful și muncitorul',s3:'3. Definiția și apelul',s4:'4. Cu tip și void',s6:'6. Parametri',s7:'7. Biblioteci',s8:'8. Recursivitate'};
+const R={
+'Rolul subprogramelor':['s1','Un subprogram este o bucată de cod cu nume, care rezolvă o subproblemă. Îl scrii o dată și îl chemi de câte ori ai nevoie.','Ca o rețetă de clătite: o scrii o singură dată în caiet și o folosești de fiecare dată când vrei clătite, fără să o rescrii.'],
+'main și apelul':['s2','main este șeful: de la el pornește programul. Când ajunge la un apel, dă lucrul subprogramului. Când acesta termină, șeful continuă de la linia următoare.','La restaurant, bucătarul-șef cere „cartofi prăjiți” unui ajutor, așteaptă, apoi își continuă munca exact de unde rămăsese.'],
+'Definiție și apel':['s3','Definiția spune CUM se face ceva și nu pornește nimic. Apelul spune „fă-o acum!”.','Rețeta din caiet nu gătește singură. Mâncarea apare doar când cineva gătește după rețetă.'],
+'Cu tip și void':['s4','Funcția cu tip dă înapoi o valoare (cu return), deci o pui într-o expresie. Funcția void doar face ceva și nu dă nimic înapoi, deci o apelezi singură, ca instrucțiune.','Automatul de băuturi: dai bani și primești o doză (cu tip). Soneria: o apeși și sună, dar nu primești nimic în mână (void).'],
+'Parametri și return':['s6','Parametrii sunt datele primite la apel, în ordine. return trimite rezultatul înapoi, iar apelul devine acea valoare.','Blenderul: pui fructe (parametri), apeși butonul și primești un suc (valoarea returnată). Alte fructe, alt suc.'],
+'Biblioteci':['s7','Funcțiile gata făcute stau în biblioteci. Ca să le folosești, scrii #include cu numele bibliotecii. Pentru funcții matematice: math.h.','La bibliotecă nu poți citi o carte dacă nu o iei de la raftul potrivit. #include „ia raftul” de care ai nevoie.'],
+'Recursivitate':['s8','Recursiv înseamnă că funcția se apelează pe ea însăși, cu o problemă mai mică, până ajunge la un caz simplu (de exemplu n = 1).','Păpușile rusești: deschizi una și găsești alta mai mică, până la cea mică de tot. Apoi le închizi pe rând.']};
+const Q=[
+{c:'main și apelul',lv:1,t:'tf',q:'Adevărat sau fals: orice program C++ pornește din main.',a:true,why:'main este programul principal, șeful care dă comenzile. De acolo începe execuția.'},
+{c:'Rolul subprogramelor',lv:1,t:'mc',q:'Ce este un subprogram?',o:['O secvență de instrucțiuni cu nume, care rezolvă o subproblemă','Un fel de variabilă care memorează numere','Un program care pornește singur înaintea lui main'],a:0,why:'Un subprogram este o bucată de cod cu nume, făcută pentru o sarcină anume.'},
+{c:'Definiție și apel',lv:1,t:'fill',q:'Completează: A ______ un subprogram înseamnă a-i spune să se execute.',model:'apela',g:[[['apel'],'Corect.','Cuvântul căutat este „apela”: apelul pune subprogramul la treabă.']],why:'Apelul este momentul în care subprogramul este pus să lucreze.'},
+{c:'Rolul subprogramelor',lv:2,t:'short',q:'Explică în cuvintele tale: de ce folosim subprograme? (1–2 propoziții)',model:'Împărțim problema în părți mici, ușor de citit, și scriem codul o singură dată ca să-l folosim de câte ori avem nevoie (reutilizare).',g:[[['reutiliz','de mai multe ori','o singura data','de cate ori','nu repet','nu se repet','nu mai scriem','nu rescriem'],'Ai spus bine ideea de reutilizare: codul scris o singură dată, folosit de mai multe ori.','Lipsește ideea de reutilizare: scrii codul o singură dată și îl chemi de câte ori vrei.'],[['usor','citit','clar','ordon','organiz','mici','parti','subprobleme','impart','simplif'],'Ai spus bine că problema se împarte în părți mici, mai ușor de înțeles.','Lipsește ideea că o problemă mare se împarte în părți mici, ușor de citit și de verificat.']],why:'Subprogramele fac codul mai clar, mai scurt și mai ușor de corectat.'},
+{c:'main și apelul',lv:2,t:'mc',q:'După ce un subprogram își termină instrucțiunile, programul continuă…',o:['de la începutul lui main','de la linia imediat următoare apelului','de la ultima linie din program'],a:1,why:'Controlul se întoarce în main exact după locul unde s-a făcut apelul.'},
+{c:'Definiție și apel',lv:2,t:'tf',q:'Adevărat sau fals: o funcție definită, dar niciodată apelată, se execută singură la pornirea programului.',a:false,why:'Definiția doar creează funcția. Ea lucrează numai când este apelată.'},
+{c:'Cu tip și void',lv:3,t:'mc',q:'Se dă funcția de mai jos. Care apel este corect?',code:'int Patrat(int x) {\n  return x * x;\n}',o:['int p = Patrat(4);','Patrat(4) = p;','int p = void Patrat(4);'],a:0,why:'O funcție cu tip se apelează într-o expresie, iar valoarea returnată se poate memora într-o variabilă.'},
+{c:'Cu tip și void',lv:3,t:'mc',q:'Care dintre aceste antete descrie o funcție care returnează o valoare?',o:['void Salut()','int Dublu(int x)','void Afiseaza(int x)'],a:1,why:'Tipul din fața numelui (int) arată ce valoare se returnează. void înseamnă „nimic”.'},
+{c:'Cu tip și void',lv:3,t:'short',q:'Care este diferența dintre o funcție cu tip și o funcție void? (cu cuvintele tale)',model:'Funcția cu tip returnează o valoare (cu return), iar funcția void doar execută o acțiune și nu returnează nimic.',g:[[['valoare','rezultat','return'],'Ai spus bine: funcția cu tip dă înapoi o valoare.','Lipsește ce face funcția cu tip: returnează o valoare (un rezultat).'],[['nu returneaz','nu intoarce','nu trimite','nu da ','nu are rezultat','nimic','doar','actiune','fara valoare','fara rezultat'],'Ai spus bine: funcția void nu returnează nimic, doar face o acțiune.','Lipsește ce face funcția void: nu returnează nimic, doar execută o acțiune.',true]],inv:[/void (returneaza|intoarce|trimite|da inapoi|da o valoare)(?! nimic)/,/(cu tip|tip|int) nu (returneaza|intoarce|trimite|da )/],invMsg:'Se pare că ai inversat cele două feluri: funcția cu tip returnează o valoare, iar funcția void nu returnează nimic.',why:'Aceasta este diferența principală dintre cele două feluri de funcții.'},
+{c:'Parametri și return',lv:3,t:'num',q:'Ce afișează programul?',code:'int Dublu(int x) {\n  return 2 * x;\n}\nint main() {\n  cout << Dublu(3) + 1;\n}',exact:['7'],model:'7',why:'Dublu(3) este 6, apoi 6 + 1 = 7. Apelul se comportă ca o valoare într-o expresie.'},
+{c:'Cu tip și void',lv:4,t:'mc',q:'Fie void Salut() { cout << "Hi"; }. Care linie din main dă eroare?',o:['Salut();','int x = Salut();','Salut(); Salut();'],a:1,why:'Salut nu returnează nimic, deci nu are ce valoare să pună în x.'},
+{c:'Parametri și return',lv:4,t:'num',q:'Ce afișează programul?',code:'int Suma(int a, int b) {\n  return a + b;\n}\nint main() {\n  int x = Suma(2, 3);\n  cout << Suma(x, 1);\n}',exact:['6'],model:'6',why:'x = Suma(2, 3) = 5. Apoi Suma(5, 1) = 6.'},
+{c:'Biblioteci',lv:4,t:'fill',q:'Completează: pentru funcțiile matematice (sin, sqrt) scriem la început #include <______>.',model:'math.h (în C++ se poate și cmath)',g:[[['math'],'Corect: biblioteca matematică.','Biblioteca pentru funcții matematice este math.h (în C++ se poate și cmath).']],why:'Funcțiile predefinite stau în biblioteci, iar #include le face cunoscute programului.'},
+{c:'Recursivitate',lv:4,t:'short',q:'Ce înseamnă „apel recursiv”? (cu cuvintele tale)',model:'Un subprogram care se apelează pe el însuși.',g:[[['insusi','insasi','pe sine','pe el','pe ea','singur'],'Ai spus bine că funcția se apelează pe ea însăși.','Lipsește ideea-cheie: funcția se apelează pe ea însăși.'],[['apel','apeleaz','cheama','cheam'],'Ai folosit corect ideea de apel.','Lipsește ideea de apel: funcția se cheamă (se apelează) singură.']],inv:[/\bnu se (apeleaza|cheama)/],invMsg:'Recursiv înseamnă tocmai contrariul: funcția SE apelează pe ea însăși.',why:'Recursiv înseamnă că funcția apelează aceeași funcție.'},
+{c:'Recursivitate',lv:4,t:'num',q:'Fie Fact(1) = 1 și Fact(n) = n * Fact(n - 1). Cât este Fact(3)?',exact:['6'],model:'6',why:'Fact(3) = 3 * Fact(2) = 3 * 2 * Fact(1) = 3 * 2 * 1 = 6.'}];
+
+const S={lesson:false,started:false,fin:false,i:0,res:[],seen:new Set(),view:'learn',warn:false};
+const V={learn:'#vLearn',test:'#vTest',check:'#vCheck',res:'#vRes'};
+const fmt=x=>Number.isInteger(x)?String(x):x.toFixed(1).replace('.',','),pts=r=>r.st==='ok'?1:r.st==='part'?.5:0,score=()=>S.res.reduce((a,r)=>a+pts(r),0);
+function show(v){S.view=v;for(const k in V)$(V[k]).hidden=k!==v;nav();window.scrollTo(0,0)}
+function nav(){const act=S.started&&!S.fin;document.querySelectorAll('#nav button').forEach(b=>{const v=b.dataset.v;b.classList.toggle('cur',v===S.view);b.disabled=v==='learn'?act:v==='test'?!S.lesson:v==='check'?!S.res.length:!S.fin})}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='learn')show('learn');else if(v==='test'){if(S.fin)restart();else S.res.length>S.i?renderCheck():renderTest()}else if(v==='check')renderCheck();else renderRes()});
+function restart(){S.i=0;S.res=[];S.fin=false;S.started=false;renderTest()}
+const secs=[...document.querySelectorAll('#vLearn section')].filter(s=>/^s[1-9]$/.test(s.id));
+function lp(){$('#lp').textContent='Lecție parcursă: '+S.seen.size+' din '+secs.length+' secțiuni'}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){S.seen.add(e.target.id);lp()}}),{threshold:.2});secs.forEach(s=>io.observe(s));lp();
+$('#go').onclick=()=>{if(S.seen.size<secs.length&&!S.warn){S.warn=true;$('#gw').textContent='Ai parcurs '+S.seen.size+' din '+secs.length+' secțiuni. Mai întâi citește restul lecției, sau apasă încă o dată dacă vrei să începi oricum.';return}S.lesson=true;restart()};
+
+const pbar=()=>'<div class="pb">'+Q.map((_,k)=>'<i class="'+(S.res[k]?{ok:'d',part:'p',bad:'w'}[S.res[k].st]:k===S.i?'c':'')+'"></i>').join('')+'</div>';
+function inH(q){if(q.t==='mc')return q.o.map((o,i)=>'<button class="opt" data-v="'+i+'">'+esc(o)+'</button>').join('');
+if(q.t==='tf')return '<button class="opt" data-v="true">Adevărat</button><button class="opt" data-v="false">Fals</button>';
+return q.t==='short'?'<textarea class="ti" id="ti" rows="3" placeholder="Scrie aici răspunsul tău..."></textarea>':'<input class="ti" id="ti" type="text" autocomplete="off" placeholder="Scrie aici răspunsul tău...">'}
+function hit(n,k){let i=n.indexOf(k);while(i>=0){if(!/\bnu (\w+ )?$/.test(n.slice(Math.max(0,i-12),i)))return true;i=n.indexOf(k,i+1)}return false}
+function grade(q,a){if(q.t==='mc'||q.t==='tf')return{st:a===q.a?'ok':'bad'};const n=NORM(String(a||''));if(!n)return{st:'bad',okp:[],miss:[]};
+if(q.t==='num'){const m=n.match(/\d+/g)||[],e=q.exact[0];return{st:m.includes(e)&&(m.length===1||m[m.length-1]===e)?'ok':'bad',okp:[],miss:[]}}
+if(q.inv&&q.inv.some(r=>r.test(n)))return{st:'bad',okp:[],miss:[q.invMsg]};
+const okp=[],miss=[];q.g.forEach(g=>(g[3]?g[0].some(k=>n.includes(k)):g[0].some(k=>hit(n,k)))?okp.push(g[1]):miss.push(g[2]));return{st:!miss.length?'ok':okp.length?'part':'bad',okp,miss}}
+const ansT=(r,q)=>r.idk?'—':q.t==='mc'?q.o[r.a]:q.t==='tf'?(r.a?'Adevărat':'Fals'):r.a,corr=q=>q.t==='mc'?q.o[q.a]:q.t==='tf'?(q.a?'Adevărat':'Fals'):q.model;
+
+function renderTest(){S.started=true;const q=Q[S.i];let sel=null;
+$('#vTest').innerHTML='<div class="card">'+pbar()+'<div class="mini">Întrebarea '+(S.i+1)+' din '+Q.length+' · Nivel: '+['','Ușor','Ușor','Mediu','Avansat'][q.lv]+' · Punctaj până acum: '+fmt(score())+'</div><p><b>'+esc(q.q)+'</b></p>'+(q.code?'<div class="code" style="padding:12px 14px;white-space:pre;margin-bottom:12px">'+esc(q.code)+'</div>':'')+inH(q)+'<div class="ctl"><button class="pri" id="sb" disabled>Trimite răspunsul</button><button id="dk">Nu știu încă, arată-mi explicația</button></div></div>';
+show('test');const sb=$('#sb'),ti=$('#ti');
+const send=idk=>{let a=null;if(!idk){a=ti?ti.value.trim():sel;if(q.t==='mc')a=+sel;if(q.t==='tf')a=sel==='true'}S.res.push(Object.assign({q:S.i,a,idk:!!idk},grade(q,a)));renderCheck()};
+document.querySelectorAll('#vTest .opt').forEach(b=>b.onclick=()=>{sel=b.dataset.v;document.querySelectorAll('#vTest .opt').forEach(x=>x.classList.toggle('sel',x===b));sb.disabled=false});
+if(ti){ti.oninput=()=>sb.disabled=!ti.value.trim();ti.onkeydown=e=>{if(e.key==='Enter'&&q.t!=='short'&&ti.value.trim())send(false)};ti.focus()}
+sb.onclick=()=>send(false);$('#dk').onclick=()=>send(true)}
+
+function renderCheck(){const pend=S.res.length>S.i,r=pend?S.res[S.i]:S.res[S.res.length-1],q=Q[r.q],c=R[q.c],last=r.q===Q.length-1;
+const lab={ok:'Corect!',part:'Aproape! Ai o parte bună',bad:r.idk?'Nu-i nimic, învățăm împreună':'Hai să vedem împreună'}[r.st];
+let h='<div class="card">'+pbar()+'<span class="badge fb-'+r.st+'">'+lab+'</span>';
+if(!r.idk)h+='<p><b>Răspunsul tău:</b> '+esc(String(ansT(r,q)))+'</p>';
+if(r.okp&&r.okp.length)h+='<div class="box" style="--c:var(--ok)"><b>Ce ai spus bine</b><br>'+r.okp.map(esc).join('<br>')+'</div>';
+if(r.miss&&r.miss.length)h+='<div class="box" style="--c:var(--ret)"><b>Ce lipsește</b><br>'+r.miss.map(esc).join('<br>')+'</div>';
+if(r.st!=='ok')h+='<p><b>Răspunsul corect:</b> '+esc(corr(q))+'</p>';
+if(r.st!=='ok'&&!(r.miss&&r.miss.length))h+='<div class="box" style="--c:var(--ret)"><b>Informația care ți-a lipsit</b><br>'+esc(q.why)+'</div>';else h+='<p>'+esc(q.why)+'</p>';
+if(r.st!=='ok'&&(q.t==='short'||q.t==='fill'))h+='<p class="mini">Răspunsurile libere sunt verificate după ideile-cheie. Dacă ai spus același lucru cu alte cuvinte, compară cu răspunsul model de mai sus.</p>';
+if(r.st!=='ok')h+='<div class="box" style="--c:var(--sub)"><b>Pe scurt, mai simplu</b><br>'+esc(c[1])+'</div><div class="box" style="--c:var(--main)"><b>Exemplu din viața reală</b><br>'+esc(c[2])+'</div>';
+h+='<div class="ctl"><button class="pri" id="nx2">'+(pend?(last?'Vezi rezultatele':'Următoarea întrebare'):'Înapoi la întrebarea curentă')+'</button></div></div>';
+$('#vCheck').innerHTML=h;show('check');
+$('#nx2').onclick=()=>{if(!pend){renderTest();return}if(last){S.fin=true;renderRes()}else{S.i++;renderTest()}}}
+
+function renderRes(){const N=Q.length,sc=score(),cnt={ok:0,part:0,bad:0},by={};
+S.res.forEach(r=>{cnt[r.st]++;const c=Q[r.q].c;by[c]=by[c]||{p:0,n:0};by[c].n++;by[c].p+=pts(r)});
+const rate=c=>by[c].p/by[c].n,ks=Object.keys(by),weak=ks.filter(c=>S.res.some(r=>Q[r.q].c===c&&r.st!=='ok')).sort((a,b)=>rate(a)-rate(b)),hard=weak,good=ks.filter(c=>!weak.includes(c));
+const pct=Math.round(cnt.ok/N*100),msg=sc/N>=.9?'Excelent! Ai înțeles foarte bine tema.':sc/N>=.7?'Bine! Ai înțeles ideile principale și mai ai câteva lucruri de întărit.':sc/N>=.5?'E un început bun. Cu puțină recapitulare vei ajunge departe.':'Nu-ți face griji: tema devine ușoară după o a doua citire atentă. Planul de mai jos te ajută.';
+const recs=weak.map(c=>{const it=S.res.filter(r=>Q[r.q].c===c&&r.st!=='ok').map(r=>'La întrebarea '+(r.q+1)+(r.miss&&r.miss.length?': '+r.miss.join(' '):' răspunsul corect era: '+corr(Q[r.q])));return '<b>'+esc(c)+':</b> '+esc(R[c][1])+'<br><span class="mini">'+esc(it.join(' · '))+'</span> <button data-s="'+R[c][0]+'">Mergi la lecție</button>'});
+const li=a=>a.length?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="mini">—</p>';
+const bad=S.res.filter(r=>r.st!=='ok').map(r=>{const q=Q[r.q];return '<b>Întrebarea '+(r.q+1)+':</b> '+esc(q.q)+'<br><span class="mini">Ai răspuns: '+esc(String(ansT(r,q)))+'. Corect: '+esc(corr(q)).replace(/\.$/,'')+'.'+(r.miss&&r.miss.length?' '+esc(r.miss.join(' ')):'')+'</span>'});
+const plan=weak.length?Array.from({length:Math.ceil(weak.length/2)},(_,d)=>{const cs=weak.slice(d*2,d*2+2);return '<b>Ziua '+(d+1)+':</b> recitește '+cs.map(c=>'secțiunea „'+T[R[c][0]]+'”').join(' și ')+', apoi explică-i cuiva ideile cu cuvintele tale.'}).concat(['<b>După 2–3 zile:</b> refă testul și compară scorul.']):['<b>Provocare:</b> scrie o funcție care află maximul a trei numere și apeleaz-o din main.','<b>Peste o săptămână:</b> refă testul, ca să vezi ce ai reținut.'];
+$('#vRes').innerHTML='<div class="card"><h2>Cât de bine ai învățat?</h2><p>'+msg+'</p>'+pbar()+'<div class="stat"><div><b>'+fmt(sc)+' / '+N+'</b>puncte</div><div><b>'+pct+'%</b>răspunsuri corecte</div><div><b>'+cnt.ok+'</b>corecte</div><div><b>'+cnt.part+'</b>parțial corecte</div><div><b>'+cnt.bad+'</b>greșite</div></div><p class="mini" style="margin-top:10px">Punctaj: corect 1 punct, parțial corect 0,5, greșit 0.</p></div>'
++'<div class="grid2" style="margin-top:14px"><div class="card"><b>Noțiuni înțelese bine</b>'+li(good.map(c=>esc(c)))+'</div><div class="card"><b>Noțiuni la care ai avut dificultăți</b>'+li(hard.map(c=>esc(c)+' ('+Math.round(rate(c)*100)+'%)'))+'</div></div>'
++'<div class="card" style="margin-top:14px"><b>Greșelile de corectat</b>'+(bad.length?li(bad):'<p>Nicio greșeală. Felicitări!</p>')+'</div>'
++'<div class="card" style="margin-top:14px"><b>Recomandări</b>'+(recs.length?li(recs):'<p>Ai înțeles toate noțiunile. Poți trece la exerciții mai grele, cu mai mulți parametri sau funcții care apelează alte funcții.</p>')+'</div>'
++'<div class="card" style="margin-top:14px"><b>Planul tău de recapitulare</b>'+li(plan)+'</div><div class="ctl"><button class="pri" id="rt">Refă testul</button><button id="bl">Înapoi la lecție</button></div>';
+show('res');$('#rt').onclick=restart;$('#bl').onclick=()=>show('learn');
+document.querySelectorAll('#vRes [data-s]').forEach(b=>b.onclick=()=>{show('learn');setTimeout(()=>$('#'+b.dataset.s).scrollIntoView(),30)})}
+nav();
+</script>
+</body>
+</html>
